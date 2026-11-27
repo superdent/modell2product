@@ -1,0 +1,16 @@
+input_dir: DocILE/annotated-trainval
+
+# Nicht aufgeführte Dokumenttypen werden übersprungen.
+document_types:
+  tax_invoice: invoice
+  order: order
+  purchase_order: order
+  sales_order: order
+  credit_note: credit_note
+
+fields:
+  document_number: document_id
+  date: date_issue
+  total_amount: amount_total_gross
+  tax_amount: amount_total_tax
+  customer_number: customer_id

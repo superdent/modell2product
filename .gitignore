@@ -9,3 +9,6 @@ documents/inbox/
 documents/processed/
 documents/results/
 uebergabe.md
+training/logs/
+tessdata/
+claude/

@@ -1,0 +1,12 @@
+# Training dependencies, Python 3.15
+# Tesseract OCR itself is installed separately, not via pip.
+dvc==3.67.1
+jupyterlab==4.6.6
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pandas==3.1.1
+pillow==13.0.0
+pytesseract==0.3.13
+pyyaml==6.0.4
+rapidfuzz==3.14.6
+scikit-learn==1.9.1

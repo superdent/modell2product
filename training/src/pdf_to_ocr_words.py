@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pypdfium2 as pdfium
 
+from configuration import unified_file
 from log_setup import setup_logging
 from ocr import WordRecognizer
 
@@ -73,14 +74,15 @@ def main() -> None:
     data_dir = args.data_dir.resolve()
     unified_dir = data_dir / "unified"
     out_dir = (args.out_dir or unified_dir).resolve()
-    inputs = sorted(unified_dir.glob("*/*/hf_partial.jsonl"))
+    inputs = sorted(unified_dir.glob("*/*/*_hf_partial.jsonl"))
     log.info(f"{len(inputs)} Eingabedateien, {args.workers} Prozesse, {args.dpi} dpi")
 
     with Pool(args.workers, initializer=init_worker,
               initargs=(data_dir, args.tessdata_dir.resolve(), args.dpi)) as pool:
         for input_path in inputs:
             relative = input_path.parent.relative_to(unified_dir)
-            target = out_dir / relative / "ocr_words.jsonl"
+            document_type, source = relative.parts
+            target = unified_file(out_dir, document_type, source, "ocr_words")
             target.parent.mkdir(parents=True, exist_ok=True)
             records = read_records(input_path, args.limit)
 

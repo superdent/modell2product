@@ -17,3 +17,7 @@ def load_spec(document_type: str) -> dict:
 
 def field_names(document_type: str) -> list[str]:
     return [field["name"] for field in load_spec(document_type)["fields"]]
+
+
+def unified_file(base_dir: Path, document_type: str, source: str, content: str) -> Path:
+    return base_dir / document_type / source / f"{document_type}_{source}_{content}.jsonl"

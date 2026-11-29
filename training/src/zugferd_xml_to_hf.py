@@ -9,7 +9,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-from configuration import load_source_config, load_spec
+from configuration import load_source_config, load_spec, unified_file
 from log_setup import setup_logging
 
 SOURCE = "zugferd"
@@ -130,7 +130,7 @@ def main() -> None:
         records.setdefault(record["document_type"], []).append(record)
 
     for document_type, items in sorted(records.items()):
-        target = out_dir / document_type / SOURCE / "hf_partial.jsonl"
+        target = unified_file(out_dir, document_type, SOURCE, "hf_partial")
         target.parent.mkdir(parents=True, exist_ok=True)
         with target.open("w", encoding="utf-8") as handle:
             for item in items:

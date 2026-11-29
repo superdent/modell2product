@@ -1,4 +1,5 @@
 import logging
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -6,7 +7,7 @@ LOG_DIR = Path(__file__).resolve().parents[1] / "logs"
 
 
 def setup_logging(script: str) -> logging.Logger:
-    name = Path(script).stem
+    name = re.sub(r"^\d+_", "", Path(script).stem)
     log_dir = LOG_DIR / name
     log_dir.mkdir(parents=True, exist_ok=True)
     log_file = log_dir / f"{name}_{datetime.now():%Y-%m-%d_%H%M%S}.log"

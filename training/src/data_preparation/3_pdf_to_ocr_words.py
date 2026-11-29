@@ -3,17 +3,22 @@
 import argparse
 import json
 import os
+import sys
 from multiprocessing import Pool
 from pathlib import Path
 
 import pypdfium2 as pdfium
 
+SRC_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(SRC_DIR), str(PROJECT_DIR / "shared" / "src")]
+
 from configuration import unified_file
 from log_setup import setup_logging
 from ocr import WordRecognizer
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
-DEFAULT_TESSDATA_DIR = Path(__file__).resolve().parents[2] / "tessdata"
+DEFAULT_DATA_DIR = SRC_DIR.parent / "data"
+DEFAULT_TESSDATA_DIR = PROJECT_DIR / "shared" / "tessdata"
 
 # DocILE gibt die Sprache an, bei ZUGFeRD ist sie unbekannt.
 LANGUAGES = {"eng": "eng"}

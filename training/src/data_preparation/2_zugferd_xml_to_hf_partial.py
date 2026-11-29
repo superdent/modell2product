@@ -3,18 +3,23 @@
 import argparse
 import json
 import re
+import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
 from pypdf import PdfReader
 
+SRC_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(SRC_DIR), str(PROJECT_DIR / "shared" / "src")]
+
 from configuration import load_source_config, load_spec, unified_file
 from log_setup import setup_logging
 
 SOURCE = "zugferd"
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DEFAULT_DATA_DIR = SRC_DIR.parent / "data"
 
 
 def local(tag: str) -> str:

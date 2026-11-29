@@ -2,15 +2,20 @@
 
 import argparse
 import json
+import sys
 from collections import Counter
 from pathlib import Path
+
+SRC_DIR = Path(__file__).resolve().parents[1]
+PROJECT_DIR = Path(__file__).resolve().parents[3]
+sys.path[:0] = [str(SRC_DIR), str(PROJECT_DIR / "shared" / "src")]
 
 from configuration import load_source_config, load_spec, unified_file
 from log_setup import setup_logging
 
 SOURCE = "docile"
 
-DEFAULT_DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+DEFAULT_DATA_DIR = SRC_DIR.parent / "data"
 
 
 def convert_document(annotation: dict, doc_id: str, pdf_path: Path, data_dir: Path,

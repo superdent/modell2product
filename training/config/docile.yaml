@@ -1,6 +1,5 @@
 input_dir: DocILE/annotated-trainval
 
-# Nicht aufgeführte Dokumenttypen werden übersprungen.
 document_types:
   tax_invoice: invoice
   order: order

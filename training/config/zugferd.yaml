@@ -1,15 +1,10 @@
 input_dir: zugpferd/corpus-master
 
-# In "fail" weichen PDF und XML absichtlich voneinander ab.
 skip_folders:
   - fail
 
-# Pfade aus lokalen Elementnamen: der erste Schritt wird im ganzen Dokument
-# gesucht, die weiteren als direkte Kindelemente. "|" trennt Alternativen,
-# hier für ZUGFeRD 2 bzw. Factur-X und ZUGFeRD 1.
 document_type:
   path: ExchangedDocument|HeaderExchangedDocument/TypeCode
-  # Codes nach UNTDID 1001, alle anderen gelten als Rechnung
   codes:
     "381": credit_note
     "396": credit_note

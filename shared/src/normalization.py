@@ -1,5 +1,3 @@
-"""Beträge, Datumsangaben und Kennungen in vergleichbare Form bringen."""
-
 import re
 from datetime import date
 from decimal import Decimal, InvalidOperation

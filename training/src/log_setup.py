@@ -19,7 +19,6 @@ def setup_logging(script: str) -> logging.Logger:
     file_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
     logger.addHandler(file_handler)
 
-    # Auf der Konsole nur Zusammenfassung und Fehler, Details stehen in der Datei.
     console_handler = logging.StreamHandler()
     console_handler.setLevel(logging.INFO)
     console_handler.setFormatter(logging.Formatter("%(message)s"))

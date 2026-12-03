@@ -1,5 +1,3 @@
-"""ZUGFeRD-/Factur-X-Rechnungen in unvollständige Hugging-Face-Datensätze umwandeln."""
-
 import argparse
 import json
 import re
@@ -92,7 +90,7 @@ def convert_document(pdf_path: Path, corpus_dir: Path, data_dir: Path,
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()

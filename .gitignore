@@ -10,3 +10,5 @@ backend/documents/results/
 training/logs/
 shared/tessdata/
 iu/claude/
+CLAUDE.md
+Claude outputs/

@@ -1,5 +1,3 @@
-"""Feldwerte den OCR-Wörtern zuordnen und Hugging-Face-Datensätze schreiben."""
-
 import argparse
 import json
 import sys
@@ -127,7 +125,7 @@ def read_ocr(path: Path) -> dict[str, dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--out-dir", type=Path, default=None)
     args = parser.parse_args()

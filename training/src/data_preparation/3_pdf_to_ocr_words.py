@@ -1,5 +1,3 @@
-"""PDF-Seiten rendern und mit Tesseract in Wörter mit Positionsrahmen umwandeln."""
-
 import argparse
 import json
 import os
@@ -20,7 +18,6 @@ from ocr import WordRecognizer
 DEFAULT_DATA_DIR = SRC_DIR.parent / "data"
 DEFAULT_TESSDATA_DIR = PROJECT_DIR / "shared" / "tessdata"
 
-# DocILE gibt die Sprache an, bei ZUGFeRD ist sie unbekannt.
 LANGUAGES = {"eng": "eng"}
 DEFAULT_LANGUAGES = "deu+eng+fra"
 
@@ -66,7 +63,7 @@ def read_records(path: Path, limit: int | None) -> list[dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser()
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--tessdata-dir", type=Path, default=DEFAULT_TESSDATA_DIR)
     parser.add_argument("--out-dir", type=Path, default=None)

@@ -3,7 +3,8 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 iu/Aufgabenstellung/
-training/data/
+training/data/*
+!training/data/split/
 backend/documents/inbox/
 backend/documents/processed/
 backend/documents/results/
@@ -12,3 +13,6 @@ shared/tessdata/
 iu/claude/
 CLAUDE.md
 Claude outputs/
+shared/models/
+training/reports/candidate_ranking/*
+!training/reports/candidate_ranking/latest/

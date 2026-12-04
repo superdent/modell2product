@@ -1,0 +1,11 @@
+Modell,Feld,max_leaf_nodes,min_samples_leaf,threshold,Genauigkeit,Streuung
+Rechnung und Gutschrift,Kundennummer,15,100,0.35,0.703,0.07
+Rechnung und Gutschrift,Datum,15,100,0.05,0.695,0.026
+Rechnung und Gutschrift,Belegnummer,31,100,0.03,0.542,0.071
+Rechnung und Gutschrift,Steuer,31,100,0.45,0.88,0.054
+Rechnung und Gutschrift,Gesamtbetrag,15,100,0.01,0.648,0.035
+Bestellung,Kundennummer,15,20,1.01,0.905,0.072
+Bestellung,Datum,31,20,0.2,0.647,0.077
+Bestellung,Belegnummer,31,100,0.01,0.414,0.048
+Bestellung,Steuer,31,20,0.98,0.983,0.005
+Bestellung,Gesamtbetrag,31,100,0.0,0.663,0.064

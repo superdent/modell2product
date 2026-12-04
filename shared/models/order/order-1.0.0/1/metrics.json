@@ -1,0 +1,25 @@
+{
+  "parameters": {
+    "document_type": "order",
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "threshold": 0.3
+  },
+  "cross_validation_mean": 0.5901907416428596,
+  "test_accuracy": {
+    "Modell": {
+      "Belegnummer": 0.693,
+      "Datum": 0.5981,
+      "Gesamtbetrag": 0.6329,
+      "Steuer": 0.9937,
+      "Kundennummer": 0.7532
+    },
+    "Regelverfahren": {
+      "Belegnummer": 0.4146,
+      "Datum": 0.6171,
+      "Gesamtbetrag": 0.4715,
+      "Steuer": 0.9937,
+      "Kundennummer": 0.4684
+    }
+  }
+}

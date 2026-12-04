@@ -24,7 +24,7 @@ MONTH_NUMBERS = {name: number for number, names in MONTHS.items() for name in na
 ISO_DATE = re.compile(r"(\d{4})-?(\d{2})-?(\d{2})")
 NUMERIC_DATE = re.compile(r"(\d{1,2})[./-](\d{1,2})[./-](\d{2}|\d{4})")
 DAY_MONTH_YEAR = re.compile(r"(\d{1,2})[\s./-]*([^\W\d_]+)[\s.,/-]*(\d{2}|\d{4})")
-MONTH_DAY_YEAR = re.compile(r"([^\W\d_]+)[\s.]*(\d{1,2})(?:st|nd|rd|th)?[\s,]*(\d{4})")
+MONTH_DAY_YEAR = re.compile(r"([^\W\d_]+)[\s./-]*(\d{1,2})(?:st|nd|rd|th)?(?:[\s,./-]+(\d{2})|[\s,./-]*(\d{4}))")
 
 
 def parse_amount(text: str) -> Decimal | None:
@@ -72,9 +72,9 @@ def parse_dates(text: str) -> set[date]:
         if month := MONTH_NUMBERS.get(name.casefold()):
             candidates.append((int(year), month, int(day)))
     if match := MONTH_DAY_YEAR.fullmatch(text):
-        name, day, year = match.groups()
+        name, day, short_year, long_year = match.groups()
         if month := MONTH_NUMBERS.get(name.casefold()):
-            candidates.append((int(year), month, int(day)))
+            candidates.append((int(short_year or long_year), month, int(day)))
     return {value for candidate in candidates if (value := _date(*candidate)) is not None}
 
 

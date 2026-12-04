@@ -1,0 +1,152 @@
+{
+  "settings": {
+    "document_number": {
+      "max_leaf_nodes": 15.0,
+      "min_samples_leaf": 100.0,
+      "threshold": 0.05
+    },
+    "date": {
+      "max_leaf_nodes": 15.0,
+      "min_samples_leaf": 20.0,
+      "threshold": 0.05
+    },
+    "total_amount": {
+      "max_leaf_nodes": 15.0,
+      "min_samples_leaf": 100.0,
+      "threshold": 0.05
+    },
+    "tax_amount": {
+      "max_leaf_nodes": 15.0,
+      "min_samples_leaf": 20.0,
+      "threshold": 0.05
+    },
+    "customer_number": {
+      "max_leaf_nodes": 15.0,
+      "min_samples_leaf": 20.0,
+      "threshold": 0.05
+    }
+  },
+  "cross_validation_accuracy": {
+    "document_number": 0.4833,
+    "date": 0.6167,
+    "total_amount": 0.35,
+    "tax_amount": 0.8833,
+    "customer_number": 0.7
+  },
+  "test": {
+    "Kandidatenmodell": {
+      "Belegnummer": {
+        "TP": 0,
+        "TN": 1,
+        "FP": 7,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 0.125,
+        "Precision": 0.0,
+        "Recall": NaN,
+        "F1": NaN
+      },
+      "Datum": {
+        "TP": 8,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 1.0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0
+      },
+      "Gesamtbetrag": {
+        "TP": 0,
+        "TN": 0,
+        "FP": 0,
+        "FN": 8,
+        "davon falsch": 0,
+        "Genauigkeit": 0.0,
+        "Precision": NaN,
+        "Recall": 0.0,
+        "F1": NaN
+      },
+      "Steuer": {
+        "TP": 0,
+        "TN": 8,
+        "FP": 0,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 1.0,
+        "Precision": NaN,
+        "Recall": NaN,
+        "F1": NaN
+      },
+      "Kundennummer": {
+        "TP": 0,
+        "TN": 8,
+        "FP": 0,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 1.0,
+        "Precision": NaN,
+        "Recall": NaN,
+        "F1": NaN
+      }
+    },
+    "Regelverfahren": {
+      "Belegnummer": {
+        "TP": 0,
+        "TN": 0,
+        "FP": 8,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 0.0,
+        "Precision": 0.0,
+        "Recall": NaN,
+        "F1": NaN
+      },
+      "Datum": {
+        "TP": 8,
+        "TN": 0,
+        "FP": 0,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 1.0,
+        "Precision": 1.0,
+        "Recall": 1.0,
+        "F1": 1.0
+      },
+      "Gesamtbetrag": {
+        "TP": 1,
+        "TN": 0,
+        "FP": 3,
+        "FN": 7,
+        "davon falsch": 3,
+        "Genauigkeit": 0.125,
+        "Precision": 0.25,
+        "Recall": 0.125,
+        "F1": 0.167
+      },
+      "Steuer": {
+        "TP": 0,
+        "TN": 8,
+        "FP": 0,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 1.0,
+        "Precision": NaN,
+        "Recall": NaN,
+        "F1": NaN
+      },
+      "Kundennummer": {
+        "TP": 0,
+        "TN": 0,
+        "FP": 8,
+        "FN": 0,
+        "davon falsch": 0,
+        "Genauigkeit": 0.0,
+        "Precision": 0.0,
+        "Recall": NaN,
+        "F1": NaN
+      }
+    }
+  }
+}

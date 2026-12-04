@@ -1,0 +1,16 @@
+Dokumenttyp,Feld,max_leaf_nodes,min_samples_leaf,threshold,Genauigkeit,Streuung
+Gutschrift,Kundennummer,15,20,0.05,0.7,0.183
+Gutschrift,Datum,15,20,0.05,0.617,0.274
+Gutschrift,Belegnummer,15,100,0.05,0.483,0.384
+Gutschrift,Steuer,15,20,0.05,0.883,0.162
+Gutschrift,Gesamtbetrag,15,100,0.05,0.35,0.356
+Rechnung,Kundennummer,15,100,0.95,0.601,0.077
+Rechnung,Datum,15,20,0.05,0.674,0.038
+Rechnung,Belegnummer,31,100,0.05,0.472,0.077
+Rechnung,Steuer,31,100,0.15,0.881,0.028
+Rechnung,Gesamtbetrag,31,100,0.05,0.645,0.03
+Bestellung,Kundennummer,15,100,0.95,0.836,0.124
+Bestellung,Datum,31,20,0.15,0.577,0.144
+Bestellung,Belegnummer,15,100,0.1,0.428,0.061
+Bestellung,Steuer,31,20,0.65,0.971,0.021
+Bestellung,Gesamtbetrag,31,100,0.05,0.66,0.079

@@ -1,0 +1,13 @@
+version: "1.0.0"
+
+fields:
+  - name: document_number
+    type: identifier
+  - name: date
+    type: date
+  - name: total_amount
+    type: amount
+  - name: tax_amount
+    type: amount
+  - name: customer_number
+    type: identifier

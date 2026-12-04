@@ -1,0 +1,25 @@
+{
+  "parameters": {
+    "document_type": "invoice",
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 20,
+    "threshold": 0.7
+  },
+  "cross_validation_mean": 0.6435798731094892,
+  "test_accuracy": {
+    "Modell": {
+      "Belegnummer": 0.4832,
+      "Datum": 0.6327,
+      "Gesamtbetrag": 0.558,
+      "Steuer": 0.7796,
+      "Kundennummer": 0.7126
+    },
+    "Regelverfahren": {
+      "Belegnummer": 0.424,
+      "Datum": 0.442,
+      "Gesamtbetrag": 0.4446,
+      "Steuer": 0.8711,
+      "Kundennummer": 0.6263
+    }
+  }
+}

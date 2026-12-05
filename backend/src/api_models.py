@@ -15,7 +15,10 @@ class Health(BaseModel):
 
 class ModelInfo(BaseModel):
     model_type: str
-    version: str
+    registered_name: str
+    alias: str
+    version: str = Field(description="Version in der Registry")
+    training_version: str | None = Field(default=None, description="Version des Trainingslaufs")
     document_types: list[DocumentType]
     fields: list[str]
 

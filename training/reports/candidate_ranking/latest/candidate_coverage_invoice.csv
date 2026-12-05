@@ -1,0 +1,11 @@
+Dokumenttyp,Feld,Kandidaten je Dokument,annotiert,richtiger Kandidat vorhanden %
+Gutschrift,Belegnummer,32.8,15,66.7
+Gutschrift,Datum,2.6,23,82.6
+Gutschrift,Gesamtbetrag,31.2,25,80.0
+Gutschrift,Steuer,31.2,2,50.0
+Gutschrift,Kundennummer,32.8,9,77.8
+Rechnung,Belegnummer,59.5,3550,74.2
+Rechnung,Datum,8.1,3750,78.6
+Rechnung,Gesamtbetrag,39.8,3750,87.0
+Rechnung,Steuer,39.8,621,87.3
+Rechnung,Kundennummer,59.5,1541,66.3

@@ -1,0 +1,8 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Containerfile
+    image: belegerkennung-backend
+    ports:
+      - "18000:8000"

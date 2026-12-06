@@ -34,6 +34,6 @@ class ExtractedFields(BaseModel):
 class ExtractionResult(BaseModel):
     filename: str
     document_type: DocumentType
-    model_version: str | None = None
-    fields: ExtractedFields | None = None
-    error: str | None = None
+    model_version: str
+    fields: ExtractedFields
+    notes: list[str] = Field(default_factory=list, description="Hinweise zur Verarbeitung")

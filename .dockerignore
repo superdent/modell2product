@@ -1,4 +1,6 @@
 *
 !backend/requirements.txt
 !backend/src
-backend/src/**/__pycache__
+!shared/src
+!shared/tessdata
+**/__pycache__

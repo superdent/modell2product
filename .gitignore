@@ -6,14 +6,13 @@ __pycache__/
 iu/Aufgabenstellung/
 training/data/*
 !training/data/split/
-backend/documents/inbox/
-backend/documents/processed/
-backend/documents/results/
 training/logs/
 shared/tessdata/
+backend/tessdata/
 iu/claude/
 CLAUDE.md
 Claude outputs/
 shared/models/
+training/models/
 training/reports/candidate_ranking/*
 !training/reports/candidate_ranking/latest/

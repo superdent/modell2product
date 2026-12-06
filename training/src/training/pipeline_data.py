@@ -8,7 +8,7 @@ from configuration import PROJECT_DIR
 DATA_DIR = PROJECT_DIR / "training" / "data"
 UNIFIED_DIR = DATA_DIR / "unified"
 SPLIT_DIR = DATA_DIR / "split"
-MODELS_DIR = PROJECT_DIR / "shared" / "models"
+MODELS_DIR = PROJECT_DIR / "training" / "models"
 REPORT_ROOT = PROJECT_DIR / "training" / "reports" / "candidate_ranking"
 MODEL_FILE = "candidate_model.pkl"
 

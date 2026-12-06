@@ -4,7 +4,7 @@ import yaml
 
 PROJECT_DIR = Path(__file__).resolve().parents[3]
 CONFIG_DIR = PROJECT_DIR / "training" / "config"
-MODEL_SPECS_DIR = PROJECT_DIR / "shared" / "model_specs"
+MODEL_SPECS_DIR = PROJECT_DIR / "training" / "model_specs"
 
 
 def load_source_config(source: str) -> dict:

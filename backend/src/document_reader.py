@@ -3,9 +3,9 @@ import threading
 
 import pypdfium2 as pdfium
 from PIL import Image, ImageOps, UnidentifiedImageError
-from tesserocr import OEM, PSM, PyTessBaseAPI
+from tesserocr import PSM, PyTessBaseAPI
 
-from settings import DPI, OCR_LANGUAGES, TESSDATA_DIR
+from settings import DPI, OCR_LANGUAGES, ORIENTATION_TESSDATA_DIR, TESSDATA_DIR
 
 from ocr import WordRecognizer
 
@@ -31,7 +31,7 @@ class DocumentReader:
         if self._recognizer is None:
             self._recognizer = WordRecognizer(TESSDATA_DIR, OCR_LANGUAGES)
         if self._orientation is None:
-            self._orientation = PyTessBaseAPI(path=str(TESSDATA_DIR), psm=PSM.OSD_ONLY, oem=OEM.LSTM_ONLY)
+            self._orientation = PyTessBaseAPI(path=str(ORIENTATION_TESSDATA_DIR), lang="osd", psm=PSM.OSD_ONLY)
         return self._recognizer, self._orientation
 
     def read(self, content: bytes, document_type: str) -> tuple[dict, list[str]]:

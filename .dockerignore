@@ -4,3 +4,4 @@
 !shared/src
 !shared/tessdata
 **/__pycache__
+!backend/tessdata

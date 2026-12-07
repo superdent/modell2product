@@ -9,6 +9,7 @@ training/data/*
 training/logs/
 shared/tessdata/
 backend/tessdata/
+batch/data/
 iu/claude/
 CLAUDE.md
 Claude outputs/

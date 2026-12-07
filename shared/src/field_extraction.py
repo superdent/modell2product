@@ -1,5 +1,6 @@
 import re
 from collections import Counter
+from functools import lru_cache
 
 import numpy as np
 import pandas as pd
@@ -8,18 +9,29 @@ from normalization import CURRENCY, MONTH_NUMBERS, normalize_identifier, parse_a
 
 NO_KEYWORD = 1000
 KEYWORDS = {
-    "document_number": {"invoice", "rechnung", "rechnungsnummer", "rechnungsnr", "facture", "order", "po",
-                        "bestellung", "bestellnummer", "beleg", "belegnummer", "gutschrift", "credit"},
-    "date": {"date", "datum", "dated", "rechnungsdatum", "belegdatum", "bestelldatum", "issued"},
-    "total_amount": {"total", "gesamt", "gesamtbetrag", "amount", "due", "betrag", "summe", "brutto",
-                     "bruttobetrag", "zahlbetrag", "endbetrag", "rechnungsbetrag", "balance", "pay"},
+    "document_number": {"invoice", "inv", "bill", "rechnung", "rechnungsnummer", "rechnungsnr", "rechnr", "rgnr",
+                        "renr", "facture", "numéro", "order", "po", "bestellung", "bestellnummer", "bestellnr",
+                        "auftrag", "auftragsnummer", "auftragsnr", "beleg", "belegnummer", "belegnr",
+                        "dokumentnummer", "fakturanummer", "gutschrift", "gutschriftnummer", "gutschriftsnummer",
+                        "credit"},
+    "date": {"date", "datum", "dated", "issued", "rechnungsdatum", "belegdatum", "bestelldatum", "ausstellungsdatum",
+             "rechnungstag"},
+    "total_amount": {"total", "gesamt", "gesamtbetrag", "gesamtsumme", "amount", "due", "betrag", "summe", "endsumme",
+                     "brutto", "bruttobetrag", "zahlbetrag", "endbetrag", "rechnungsbetrag", "balance", "pay", "ttc"},
     "tax_amount": {"tax", "vat", "mwst", "ust", "umsatzsteuer", "mehrwertsteuer", "steuer", "steuerbetrag",
-                   "tva", "gst", "hst"},
-    "customer_number": {"customer", "client", "kunde", "kunden", "kundennummer", "kundennr", "account", "acct",
-                        "debitor", "buyer", "käufer"},
+                   "umsatzsteuerbetrag", "mehrwertsteuerbetrag", "mwstbetrag", "ustbetrag", "tva", "gst", "hst"},
+    "customer_number": {"customer", "client", "buyer", "account", "acct", "kunde", "kunden", "kundennummer",
+                        "kundennr", "kdnr", "käufer", "debitor", "debitorennummer", "debitornr", "mandant",
+                        "mandanten", "mandantennummer", "mandantennr", "versicherungsnummer",
+                        "versicherungsscheinnummer", "versicherungsscheinnr", "versichertennummer", "policennummer",
+                        "vertragsnummer", "vertragsnr", "vertragskonto", "vertragskontonummer", "mitgliedsnummer",
+                        "mitgliedsnr", "patientennummer"},
 }
 GENERIC_KEYWORDS = {"no", "nr", "number", "nummer", "num", "ref", "reference", "id"}
 KEYWORD_FIELDS = {keyword: field for field, keywords in KEYWORDS.items() for keyword in keywords}
+SUFFIX_MIN_LENGTH = 7
+SUFFIX_KEYWORDS = sorted((item for item in KEYWORD_FIELDS.items() if len(item[0]) >= SUFFIX_MIN_LENGTH),
+                         key=lambda item: -len(item[0]))
 ALL_KEYWORDS = set().union(*KEYWORDS.values(), GENERIC_KEYWORDS)
 TWO_DECIMALS = re.compile(r"\d[.,]\d{2}\)?$")
 
@@ -88,11 +100,21 @@ def numeric_value(field_type: str, text: str) -> float:
     return np.nan
 
 
+@lru_cache(maxsize=None)
+def keyword_field(value: str) -> str | None:
+    if value in KEYWORD_FIELDS:
+        return KEYWORD_FIELDS[value]
+    for keyword, field in SUFFIX_KEYWORDS:
+        if value.endswith(keyword):
+            return field
+    return None
+
+
 def keyword_hits(words: list[str]) -> dict[str, np.ndarray]:
     fields, previous = [], None
     for word in words:
         value = token(word)
-        field = (previous or "document_number") if value in GENERIC_KEYWORDS else KEYWORD_FIELDS.get(value)
+        field = (previous or "document_number") if value in GENERIC_KEYWORDS else keyword_field(value)
         fields.append(field)
         previous = field
     return {name: np.array([field == name for field in fields], dtype=bool) for name in KEYWORDS}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Eingang</title>
+<style>
+body { font-family: sans-serif; margin: 2rem; max-width: 60rem; }
+section { margin-bottom: 2rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 0.3rem 0.6rem; text-align: left; }
+</style>
+</head>
+<body>
+<h1>Eingang</h1>
+<p><a href="/">Zurück</a></p>
+{% for key, label in document_types.items() %}{% set listing = listings[key] %}
+<section>
+<h2>{{ label }} ({{ listing.total }})</h2>
+{% if listing.files %}<table>
+<tr><th>Datei</th><th>Größe</th><th>Hochgeladen</th></tr>
+{% for file in listing.files %}<tr><td>{{ file.name }}</td><td>{{ file.size }}</td><td>{{ file.uploaded }}</td></tr>
+{% endfor %}</table>
+{% if listing.total > limit %}<p>Angezeigt werden die ersten {{ limit }}.</p>{% endif %}
+{% else %}<p>Keine Belege.</p>{% endif %}
+</section>
+{% endfor %}
+</body>
+</html>

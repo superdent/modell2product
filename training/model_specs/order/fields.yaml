@@ -1,4 +1,4 @@
-version: "1.0.0"
+version: "2.0.0"
 
 fields:
   - name: document_number
@@ -11,3 +11,7 @@ fields:
     type: amount
   - name: customer_number
     type: identifier
+  - name: net_amount
+    type: amount
+  - name: tax_rates
+    type: percentages

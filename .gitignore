@@ -17,3 +17,4 @@ shared/models/
 training/models/
 training/reports/candidate_ranking/*
 !training/reports/candidate_ranking/latest/
+presentation/

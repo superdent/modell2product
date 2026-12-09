@@ -52,10 +52,15 @@ def test_format_fields():
         {"name": "total_amount", "type": "amount"},
         {"name": "tax_amount", "type": "amount"},
         {"name": "customer_number", "type": "identifier"},
+        {"name": "net_amount", "type": "amount"},
+        {"name": "tax_rates", "type": "percentages"},
+        {"name": "iban", "type": "iban"},
     ]}
     texts = {"document_number": "#INV-1:", "date": "05.04.99", "total_amount": "$10.00",
-             "tax_amount": None, "customer_number": "abc"}
+             "tax_amount": None, "customer_number": "abc", "net_amount": "8,40", "tax_rates": ["7", "19"],
+             "iban": "DE88200800000970375700"}
     values, notes = format_fields(texts, spec, "MDY")
     assert values == {"document_number": "INV-1", "date": "1999-04-05", "total_amount": "10.00",
-                      "tax_amount": None, "customer_number": "abc"}
+                      "tax_amount": None, "customer_number": "abc", "net_amount": "8.40", "tax_rates": ["7", "19"],
+                      "iban": "DE88200800000970375700"}
     assert notes == []

@@ -3,7 +3,8 @@ from decimal import Decimal
 
 import pytest
 
-from normalization import normalize_identifier, parse_amount, parse_annotated_amount, parse_dates
+from normalization import (iban_checksum_valid, is_iban, normalize_iban, normalize_identifier, parse_amount,
+                           parse_annotated_amount, parse_dates, parse_percent)
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -58,3 +59,34 @@ def test_parse_dates_rejects_invalid(text):
 ])
 def test_normalize_identifier(text, expected):
     assert normalize_identifier(text) == expected
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("19%", Decimal("19")),
+    ("19,00 %", Decimal("19")),
+    ("8.25%", Decimal("8.25")),
+    ("19.00", Decimal("19")),
+    ("MwSt.19%", Decimal("19")),
+])
+def test_parse_percent(text, expected):
+    assert parse_percent(text) == expected
+
+
+def test_parse_percent_rejects_text():
+    assert parse_percent("Rabatt") is None
+
+
+@pytest.mark.parametrize("text, expected", [
+    ("IBAN: DE88 2008 0000 0970 3757 00", "DE88200800000970375700"),
+    ("de88-2008-0000-0970-3757-00", "DE88200800000970375700"),
+    ("DE75123456780000001234,", "DE75123456780000001234"),
+])
+def test_normalize_iban(text, expected):
+    assert normalize_iban(text) == expected
+
+
+def test_iban_checks():
+    assert is_iban("DE88200800000970375700") and iban_checksum_valid("DE88200800000970375700")
+    assert not is_iban("DE1212344321987600")
+    assert not is_iban("US12ABCDEFGHIJKLMNO")
+    assert not iban_checksum_valid("DE12123456781234567890")

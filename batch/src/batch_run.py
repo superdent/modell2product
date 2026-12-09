@@ -47,7 +47,7 @@ def process_document(client: httpx.Client, path: Path, document_type: str) -> di
         extraction = response.json()
         target = move(path, PROCESSED, document_type)
         return {**entry, "stored_as": relative(target), "status": "ok", "model_version": extraction["model_version"],
-                "fields": extraction["fields"], "notes": extraction["notes"]}
+                "fields": extraction["fields"], "plausibility": extraction["plausibility"], "notes": extraction["notes"]}
     target = move(path, FAILED, document_type)
     return {**entry, "stored_as": relative(target), "status": "failed", "error": f"{response.status_code}: {error_detail(response)}"}
 

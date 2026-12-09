@@ -4,11 +4,12 @@ from fastapi import FastAPI, File, HTTPException, Query, Request, UploadFile, st
 
 from settings import DATE_ORDER, MAX_FILE_BYTES
 
-from api_models import DocumentType, ExtractedFields, ExtractionResult, Health, ModelInfo
+from api_models import DocumentType, ExtractedFields, ExtractionResult, Health, ModelInfo, Plausibility
 from document_reader import DocumentReader, UnreadableDocument, UnsupportedDocument
 from field_extraction import extract_fields
 from field_formatting import format_fields
 from model_store import MODEL_ALIAS, LoadedModel, load_models
+from plausibility import check
 
 EXTRACT_ERRORS = {
     status.HTTP_413_CONTENT_TOO_LARGE: {"description": "Datei zu groß"},
@@ -88,5 +89,6 @@ def extract(
         document_type=document_type,
         model_version=f"{model.registered_name}/{model.registry_version}",
         fields=ExtractedFields(**values),
+        plausibility=Plausibility(**check(values)),
         notes=notes + format_notes,
     )

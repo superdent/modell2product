@@ -14,6 +14,7 @@ sys.path[:0] = [str(SRC_DIR), str(PROJECT_DIR / "shared" / "src")]
 
 from configuration import load_source_config, load_spec, unified_file
 from log_setup import setup_logging
+from normalization import parse_percent
 
 SOURCE = "zugferd"
 
@@ -24,8 +25,9 @@ def local(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def resolve(root: ET.Element, path: str) -> str | None:
+def resolve_all(root: ET.Element, path: str) -> list[str]:
     steps = [set(step.split("|")) for step in path.split("/")]
+    values = []
     for element in root.iter():
         if local(element.tag) not in steps[0]:
             continue
@@ -35,8 +37,21 @@ def resolve(root: ET.Element, path: str) -> str | None:
             if current is None:
                 break
         if current is not None and current.text and current.text.strip():
-            return current.text.strip()
-    return None
+            values.append(current.text.strip())
+    return values
+
+
+def resolve(root: ET.Element, path: str) -> str | None:
+    return next(iter(resolve_all(root, path)), None)
+
+
+def distinct_percentages(texts: list[str]) -> list[str]:
+    values = {}
+    for text in texts:
+        value = parse_percent(text)
+        if value is not None:
+            values.setdefault(value, text)
+    return [values[value] for value in sorted(values)]
 
 
 def extract_xml(pdf_path: Path) -> bytes | None:
@@ -62,8 +77,13 @@ def convert_document(pdf_path: Path, corpus_dir: Path, data_dir: Path,
     fields = {}
     for field in spec["fields"]:
         path = config["fields"].get(field["name"])
-        text = resolve(root, path) if path else None
-        fields[field["name"]] = [] if text is None else [{"text": text, "page": None, "bbox": None}]
+        if path is None:
+            texts = []
+        elif field["type"] == "percentages":
+            texts = distinct_percentages(resolve_all(root, path))
+        else:
+            texts = resolve_all(root, path)[:1]
+        fields[field["name"]] = [{"text": text, "page": None, "bbox": None} for text in texts]
 
     relative = pdf_path.relative_to(corpus_dir)
     parts = relative.parts

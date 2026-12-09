@@ -10,6 +10,8 @@ import yaml
 from mlflow import MlflowClient
 from mlflow.exceptions import MlflowException
 
+from field_extraction import CANDIDATE_FEATURES
+
 TRACKING_URI = os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:18002")
 MODEL_ALIAS = os.environ.get("MODEL_ALIAS", "production")
 REGISTERED_MODELS = {"invoice": "belegerkennung-invoice", "order": "belegerkennung-order"}
@@ -42,6 +44,8 @@ def load_model(client: MlflowClient, model_type: str, registered_name: str) -> L
     ))
     with (path / MODEL_FILE).open("rb") as handle:
         bundle = pickle.load(handle)
+    if bundle.get("feature_names") != CANDIDATE_FEATURES:
+        raise ValueError(f"Version {version.version} passt nicht zu den Merkmalen dieses Backends, neues Training nötig")
     spec = yaml.safe_load((path / "fields.yaml").read_text(encoding="utf-8"))
     return LoadedModel(model_type, registered_name, str(version.version), version.tags.get("version"), spec, bundle)
 
@@ -52,7 +56,7 @@ def load_models() -> dict[str, LoadedModel]:
     for model_type, registered_name in REGISTERED_MODELS.items():
         try:
             model = load_model(client, model_type, registered_name)
-        except (MlflowException, OSError, pickle.UnpicklingError, KeyError) as error:
+        except (MlflowException, OSError, pickle.UnpicklingError, KeyError, ValueError) as error:
             log.error(f"{registered_name}@{MODEL_ALIAS} nicht geladen: {error}")
             continue
         models[model_type] = model

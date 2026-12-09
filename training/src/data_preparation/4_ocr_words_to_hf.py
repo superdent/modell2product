@@ -10,10 +10,12 @@ sys.path[:0] = [str(SRC_DIR), str(PROJECT_DIR / "shared" / "src")]
 
 from configuration import load_spec, unified_file
 from log_setup import setup_logging
-from normalization import MONTH_NUMBERS, normalize_identifier, parse_amount, parse_annotated_amount, parse_dates
+from normalization import (MONTH_NUMBERS, normalize_iban, normalize_identifier, parse_amount, parse_annotated_amount,
+                           parse_dates, parse_percent)
 
 DEFAULT_DATA_DIR = SRC_DIR.parent / "data"
 MAX_SEQUENCE = 4
+MAX_SEQUENCE_BY_TYPE = {"iban": 9}
 MIN_IDENTIFIER_LENGTH = 3
 
 
@@ -45,6 +47,28 @@ def value_matcher(field_type: str, text: str):
             return not expected.isdisjoint(parse_dates(" ".join(words)))
         return matches
 
+    if field_type == "percentages":
+        expected = parse_percent(text)
+        if expected is None:
+            return None
+
+        def matches(words: list[str]) -> bool:
+            joined = "".join(words)
+            return has_digit(words[0]) and joined.endswith("%") and parse_percent(joined) == expected
+        return matches
+
+    if field_type == "iban":
+        expected = normalize_iban(text)
+        if len(expected) < MIN_IDENTIFIER_LENGTH:
+            return None
+
+        def matches(words: list[str]) -> bool:
+            first = normalize_iban(words[0])
+            if not first or not expected.startswith(first):
+                return False
+            return normalize_iban("".join(words)) == expected
+        return matches
+
     if field_type == "identifier":
         expected = normalize_identifier(text)
         if len(expected) < MIN_IDENTIFIER_LENGTH:
@@ -59,11 +83,11 @@ def value_matcher(field_type: str, text: str):
     raise ValueError(f"Unbekannter Feldtyp: {field_type}")
 
 
-def find_by_value(words: list[str], pages: list[int], matches) -> list[list[int]]:
+def find_by_value(words: list[str], pages: list[int], matches, max_sequence: int = MAX_SEQUENCE) -> list[list[int]]:
     found = []
     start = 0
     while start < len(words):
-        for length in range(1, MAX_SEQUENCE + 1):
+        for length in range(1, max_sequence + 1):
             end = start + length
             if end > len(words) or pages[end - 1] != pages[start]:
                 break
@@ -101,7 +125,8 @@ def label_record(record: dict, ocr: dict, fields: list[dict], log) -> set[str]:
                 sequences = find_by_position(bboxes, pages, entry["page"], entry["bbox"])
             else:
                 matches = value_matcher(field["type"], entry["text"])
-                sequences = find_by_value(words, pages, matches) if matches else []
+                max_sequence = MAX_SEQUENCE_BY_TYPE.get(field["type"], MAX_SEQUENCE)
+                sequences = find_by_value(words, pages, matches, max_sequence) if matches else []
             sequences = [sequence for sequence in sequences if all(tags[index] == "O" for index in sequence)]
             for sequence in sequences:
                 for position, index in enumerate(sequence):

@@ -17,3 +17,6 @@ fields:
   total_amount: SpecifiedTradeSettlementHeaderMonetarySummation|SpecifiedTradeSettlementMonetarySummation/GrandTotalAmount
   tax_amount: SpecifiedTradeSettlementHeaderMonetarySummation|SpecifiedTradeSettlementMonetarySummation/TaxTotalAmount
   customer_number: BuyerTradeParty/ID
+  net_amount: SpecifiedTradeSettlementHeaderMonetarySummation|SpecifiedTradeSettlementMonetarySummation/TaxBasisTotalAmount
+  tax_rates: ApplicableTradeTax/RateApplicablePercent|ApplicablePercent
+  iban: PayeePartyCreditorFinancialAccount/IBANID

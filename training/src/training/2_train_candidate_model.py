@@ -14,7 +14,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared" / "src"))
 
 from configuration import MODEL_SPECS_DIR, load_spec
-from field_extraction import CANDIDATE_FEATURES, KEYWORDS, document_candidates, same_value, word_context
+from field_extraction import CANDIDATE_FEATURES, KEYWORDS, document_candidates, model_fields, same_value, word_context
 from log_setup import setup_logging
 from pipeline_data import (FIELD_LABELS, MODEL_FILE, MODEL_GROUPS, MODEL_LABELS, REPORT_ROOT, TYPE_LABELS,
                            load_records, load_split, model_dir, next_version)
@@ -27,12 +27,13 @@ THRESHOLDS = np.round(np.concatenate([[0.0, 0.01, 0.02, 0.03], np.arange(0.05, 0
 
 
 def build_tables(records: list[dict], spec: dict, layouts: pd.Series, log) -> dict[str, dict]:
-    collected = {field["name"]: {"matrix": [], "label": [], "document": [], "texts": []} for field in spec["fields"]}
+    fields = model_fields(spec)
+    collected = {field["name"]: {"matrix": [], "label": [], "document": [], "texts": []} for field in fields}
     for number, record in enumerate(records, start=1):
         if not record["words"]:
             continue
         context = word_context(record)
-        for field in spec["fields"]:
+        for field in fields:
             matrix, _, texts = document_candidates(context, field["type"], record["document_type"])
             annotations = record["fields"].get(field["name"], [])
             target = collected[field["name"]]

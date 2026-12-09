@@ -13,3 +13,6 @@ fields:
   total_amount: amount_total_gross
   tax_amount: amount_total_tax
   customer_number: customer_id
+  net_amount: amount_total_net
+  tax_rates: tax_detail_rate
+  iban: iban

@@ -4,6 +4,13 @@ from decimal import Decimal, InvalidOperation
 
 CURRENCY = re.compile(r"EUR|USD|CHF|GBP|[€$£]", re.IGNORECASE)
 AMOUNT = re.compile(r"[-(]?(\d[\d.,']*)[-)]?")
+PERCENT = re.compile(r"(\d{1,3}(?:[.,]\d{1,4})?)\s*%")
+PERCENT_VALUE = re.compile(r"\d{1,3}(?:[.,]\d{1,4})?")
+IBAN = re.compile(r"[A-Z]{2}\d{2}[A-Z0-9]{11,30}")
+IBAN_LENGTHS = {
+    "AT": 20, "BE": 16, "CH": 21, "CZ": 24, "DE": 22, "DK": 18, "ES": 24, "FI": 18, "FR": 27, "GB": 22, "IE": 22,
+    "IT": 27, "LI": 21, "LU": 20, "NL": 18, "NO": 15, "PL": 28, "PT": 25, "SE": 24,
+}
 
 MONTHS = {
     1: ("jan", "jän", "januar", "jänner", "january", "janvier"),
@@ -80,3 +87,32 @@ def parse_dates(text: str) -> set[date]:
 
 def normalize_identifier(text: str) -> str:
     return re.sub(r"\s+", "", text).strip(".,;:()#").casefold()
+
+
+def parse_percent(text: str) -> Decimal | None:
+    cleaned = text.replace(" ", "")
+    match = PERCENT.search(cleaned)
+    number = match.group(1) if match else (cleaned if PERCENT_VALUE.fullmatch(cleaned) else None)
+    if number is None:
+        return None
+    return Decimal(number.replace(",", "."))
+
+
+def format_percent(value: Decimal) -> str:
+    return f"{value.normalize():f}"
+
+
+def normalize_iban(text: str) -> str:
+    compact = re.sub(r"[^0-9A-Za-z]", "", text).upper()
+    return compact[4:] if compact.startswith("IBAN") else compact
+
+
+def is_iban(text: str) -> bool:
+    if IBAN.fullmatch(text) is None:
+        return False
+    return len(text) == IBAN_LENGTHS.get(text[:2])
+
+
+def iban_checksum_valid(text: str) -> bool:
+    rearranged = text[4:] + text[:4]
+    return int("".join(str(int(character, 36)) for character in rearranged)) % 97 == 1

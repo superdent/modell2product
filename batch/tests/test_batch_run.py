@@ -16,6 +16,7 @@ EXTRACTION = {
     "document_type": "invoice",
     "model_version": "belegerkennung-invoice/1",
     "fields": {"document_number": "1"},
+    "plausibility": {"net_plus_tax_equals_total": None, "tax_matches_rates": None, "iban_checksum_valid": None},
     "notes": [],
 }
 
@@ -55,6 +56,7 @@ def test_processed_document_gets_free_name(data_dir):
     document = run_result(backend(200, EXTRACTION))["documents"][0]
     assert document["status"] == "ok"
     assert document["stored_as"] == "processed/invoice/a_1.pdf"
+    assert document["plausibility"] == EXTRACTION["plausibility"]
 
 
 def test_rejected_document_goes_to_failed():

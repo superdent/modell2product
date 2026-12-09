@@ -56,7 +56,7 @@ def format_amount(text: str) -> tuple[str | None, str | None]:
     return f"{value:.2f}", None
 
 
-def format_fields(texts: dict[str, str | None], spec: dict, order: str = DATE_ORDER) -> tuple[dict[str, str | None], list[str]]:
+def format_fields(texts: dict[str, str | list[str] | None], spec: dict, order: str = DATE_ORDER) -> tuple[dict[str, str | list[str] | None], list[str]]:
     values, notes = {}, []
     for field in spec["fields"]:
         name, text = field["name"], texts.get(field["name"])
@@ -67,6 +67,8 @@ def format_fields(texts: dict[str, str | None], spec: dict, order: str = DATE_OR
             values[name], note = format_date(text, order)
         elif field["type"] == "amount":
             values[name], note = format_amount(text)
+        elif field["type"] in ("percentages", "iban"):
+            values[name], note = text, None
         else:
             values[name], note = text.strip(STRIP + "#"), None
         if note:

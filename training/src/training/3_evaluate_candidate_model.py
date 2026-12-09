@@ -17,7 +17,7 @@ from sklearn.metrics import ConfusionMatrixDisplay, confusion_matrix
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "shared" / "src"))
 
-from field_extraction import extract_fields, same_value
+from field_extraction import display_value, extract_fields, matches_annotation, model_fields, same_value
 from log_setup import setup_logging
 from pipeline_data import FIELD_LABELS, MODEL_FILE, MODELS_DIR, REPORT_ROOT, TYPE_LABELS, latest_model_version, load_records, load_split
 from rule_baseline import baseline_fields
@@ -27,12 +27,12 @@ OUTCOME_COLORS = ["tab:green", "lightgreen", "tab:red", "tab:orange", "tab:purpl
 METHODS = ["Regelverfahren", "Kandidatenmodell"]
 
 
-def outcome(field_type: str, predicted: str | None, annotations: list[dict]) -> str:
+def outcome(field_type: str, predicted: str | list[str] | None, annotations: list[dict]) -> str:
     if not annotations:
         return "richtig leer" if predicted is None else "zu viel"
     if predicted is None:
         return "fehlt"
-    return "richtig" if any(same_value(field_type, predicted, entry["text"]) for entry in annotations) else "falsch"
+    return "richtig" if matches_annotation(field_type, predicted, annotations) else "falsch"
 
 
 def evaluate_model(target: Path, log) -> tuple[pd.DataFrame, dict]:
@@ -52,7 +52,7 @@ def evaluate_model(target: Path, log) -> tuple[pd.DataFrame, dict]:
                     name = field["name"]
                     annotations = record["fields"].get(name, [])
                     rows.append({"document_type": document_type, "method": method, "id": record["id"], "field": name,
-                                 "predicted": values[name], "annotated": " | ".join(entry["text"] for entry in annotations),
+                                 "predicted": display_value(values[name]), "annotated": " | ".join(entry["text"] for entry in annotations),
                                  "outcome": outcome(field["type"], values[name], annotations)})
             chosen[record["id"]] = (record, predictions["Kandidatenmodell"])
         log.info(f"{document_type}: {len(documents)} Testdokumente ausgewertet in {time.perf_counter() - started:.0f} s")
@@ -122,13 +122,13 @@ def plot_document_confusion(counts: pd.DataFrame, document_type: str, fields: li
 
 
 def field_confusion(details: dict, document_type: str, report_dir: Path, log) -> None:
-    field_types = {field["name"]: field["type"] for field in details["spec"]["fields"]}
+    field_types = {field["name"]: field["type"] for field in model_fields(details["spec"])}
     true_labels, predicted_labels = [], []
     for record, predictions in details["chosen"].values():
         if record["document_type"] != document_type:
             continue
         for field, text in predictions.items():
-            if text is None:
+            if text is None or field not in field_types:
                 continue
             matches = [name for name in [field, *[other for other in field_types if other != field]]
                        if any(same_value(field_types[name], text, entry["text"]) for entry in record["fields"].get(name, []))]

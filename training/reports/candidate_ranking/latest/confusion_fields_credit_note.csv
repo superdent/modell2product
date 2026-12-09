@@ -1,7 +1,8 @@
-,Belegnummer,Datum,Gesamtbetrag,Steuer,Kundennummer,kein Feld
-Belegnummer,0,0,0,0,0,0
-Datum,0,8,0,0,0,0
-Gesamtbetrag,0,0,5,0,0,0
-Steuer,0,0,0,0,0,0
-Kundennummer,0,0,0,0,0,0
-kein Feld,8,0,3,0,1,0
+,Belegnummer,Datum,Gesamtbetrag,Steuer,Kundennummer,Nettobetrag,kein Feld
+Belegnummer,0,0,0,0,0,0,0
+Datum,0,8,0,0,0,0,0
+Gesamtbetrag,0,0,5,0,0,0,0
+Steuer,0,0,0,0,0,0,0
+Kundennummer,0,0,0,0,0,0,0
+Nettobetrag,0,0,0,0,0,0,0
+kein Feld,8,0,3,0,2,0,0

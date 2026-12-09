@@ -21,6 +21,9 @@ FIELD_LABELS = {
     "total_amount": "Gesamtbetrag",
     "tax_amount": "Steuer",
     "customer_number": "Kundennummer",
+    "net_amount": "Nettobetrag",
+    "tax_rates": "Steuersätze",
+    "iban": "IBAN",
 }
 
 

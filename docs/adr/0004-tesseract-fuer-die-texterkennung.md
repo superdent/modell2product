@@ -6,12 +6,11 @@ Angenommen
 
 ## Kontext
 
-Ein Modell soll Kopfdaten aus Bildern von Belegen extrahieren. Für das Training steht keine GPU zur Verfügung.
+Die Aufgabe gibt ein vortrainiertes Modell zur Texterkennung vor, etwa Tesseract oder EasyOCR, kombiniert mit Layout- und Felderkennung. Sie verlangt außerdem eine Rotationserkennung.
 
 Diskutierte Alternativen
 
-- LayoutLMv3, wertet Text und Bild aus
-- Donut, liest ohne Texterkennung aus dem Bild
+- EasyOCR
 
 ## Entscheidung
 
@@ -19,9 +18,9 @@ Tesseract erkennt den Text. Das trainierte Modell sucht die Felder in den erkann
 
 Begründung
 
-- Training und Betrieb laufen ohne GPU.
-- Fehler lassen sich der Texterkennung oder der Feldsuche zuordnen.
-- Die Gewichte von LayoutLMv3 stehen unter CC BY-NC-SA 4.0 und schließen eine kommerzielle Nutzung aus.
+- Tesseract erkennt auch die Drehung einer Seite und deckt damit die Rotationserkennung ab.
+- Tesseract liefert je Wort Position und Konfidenz.
+- Tesseract läuft ohne PyTorch, EasyOCR setzt es voraus.
 
 ## Konsequenzen
 
